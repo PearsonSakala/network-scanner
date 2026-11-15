@@ -33,3 +33,11 @@ Only scan systems you own or have permission to test.
 - Does not check for application vulnerabilities such as SQL injection or XSS
 
 
+## What I learned
+
+- Nmap first labeled port 8000 as `http-alt` from a lookup table, then identified `SimpleHTTPServer 0.6` once it probed the service. My scanner flags services by what is detected, not by port number.
+- The same web server on port 8080 was invisible from two addresses when bound to `127.0.0.1`, and visible on all three when started without `--bind`. Nothing in the code changed, only the binding.
+- Nmap's version detection showed up in my test server's logs, which showed me that scans leave visible footprints for defenders.
+- My first comparison script reported a port as closed when I had simply not scanned that address. The fixed version only compares hosts both scans covered and says what it skipped.
+- Splitting the tool into discovery, port scanning, web checks, and comparison kept each piece simple, and the pieces share data through a list of live hosts and a JSON report.
+- Limits: the `exposed` flag only checks whether the scanned address is loopback, and the directory-listing check matches one server's wording.
